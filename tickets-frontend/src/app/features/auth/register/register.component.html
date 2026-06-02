@@ -1,0 +1,81 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <mat-card-header>
+      <mat-card-title>Crear Cuenta</mat-card-title>
+      <mat-card-subtitle>Regístrate para acceder al sistema de tickets</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre Completo</mat-label>
+          <input matInput type="text" formControlName="name" placeholder="Ej: Juan Pérez" />
+          <mat-error *ngIf="registerForm.get('name')?.hasError('required')">
+            El nombre es obligatorio.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="ejemplo@correo.com" />
+          <mat-error *ngIf="registerForm.get('email')?.hasError('required')">
+            El email es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('email')?.hasError('email')">
+            Debe ser un email válido.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Perfil</mat-label>
+          <mat-select formControlName="profileId" placeholder="Selecciona un perfil">
+            <mat-option *ngFor="let profile of profiles" [value]="profile.id">
+              {{ profile.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="registerForm.get('profileId')?.hasError('required')">
+            Debe seleccionar un perfil.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Mínimo 6 caracteres" />
+          <mat-error *ngIf="registerForm.get('password')?.hasError('required')">
+            La contraseña es obligatoria.
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">
+            Mínimo 6 caracteres.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmar Contraseña</mat-label>
+          <input matInput type="password" formControlName="confirmPassword" placeholder="Repite tu contraseña" />
+          <mat-error *ngIf="registerForm.get('confirmPassword')?.hasError('required')">
+            La confirmación es obligatoria.
+          </mat-error>
+          <mat-error *ngIf="registerForm.hasError('passwordsMismatch') && registerForm.get('confirmPassword')?.touched">
+            Las contraseñas no coinciden.
+          </mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="isLoading" class="full-width">
+            {{ isLoading ? 'Registrando...' : 'Registrarse' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="footer-actions">
+      <p>
+        ¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a>
+      </p>
+    </mat-card-actions>
+  </mat-card>
+</div>

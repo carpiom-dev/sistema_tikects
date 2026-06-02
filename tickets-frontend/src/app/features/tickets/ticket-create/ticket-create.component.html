@@ -1,0 +1,64 @@
+<div class="page-container">
+  <div class="header-section">
+    <button mat-icon-button routerLink="/tickets" aria-label="Volver" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Crear Nuevo Ticket</h1>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Título -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Título del Ticket</mat-label>
+          <input matInput formControlName="title" placeholder="Ej: Problema con acceso al sistema" #titleInput>
+          <mat-hint align="end">{{ titleInput.value.length }} / 100</mat-hint>
+          <mat-error *ngIf="ticketForm.get('title')?.hasError('required')">
+            El título es obligatorio.
+          </mat-error>
+          <mat-error *ngIf="ticketForm.get('title')?.hasError('maxlength')">
+            El título no puede exceder los 100 caracteres.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Descripción -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descripción Detallada</mat-label>
+          <textarea matInput formControlName="description" rows="5" placeholder="Describe tu problema con el mayor detalle posible..." #descInput></textarea>
+          <mat-hint align="end">{{ descInput.value.length }} caracteres (mínimo 20)</mat-hint>
+          <mat-error *ngIf="ticketForm.get('description')?.hasError('required')">
+            La descripción es obligatoria.
+          </mat-error>
+          <mat-error *ngIf="ticketForm.get('description')?.hasError('minlength')">
+            La descripción debe tener al menos 20 caracteres.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Prioridad -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Prioridad</mat-label>
+          <mat-select formControlName="priority" placeholder="Seleccione una prioridad">
+            <mat-option *ngFor="let p of priorities" [value]="p">
+              {{ p }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="ticketForm.get('priority')?.hasError('required')">
+            La prioridad es obligatoria.
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Acciones -->
+        <div class="actions">
+          <button mat-button type="button" routerLink="/tickets" [disabled]="isLoading">
+            Cancelar
+          </button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">
+            {{ isLoading ? 'Guardando...' : 'Crear Ticket' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,72 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 250px;
+  background-color: #ffffff;
+}
+
+.brand-toolbar {
+  background-color: #3f51b5;
+  color: white;
+  justify-content: center;
+  
+  .brand-icon {
+    margin-right: 8px;
+  }
+  .brand-name {
+    font-weight: 500;
+  }
+}
+
+.mat-nav-list {
+  padding-top: 0;
+}
+
+.nav-subheader {
+  color: #757575;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+
+.active-link {
+  background-color: rgba(63, 81, 181, 0.1);
+  color: #3f51b5;
+  
+  mat-icon {
+    color: #3f51b5;
+  }
+}
+
+.main-toolbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 2;
+  position: relative;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+
+  .user-icon {
+    margin-right: 8px;
+  }
+
+  .user-name {
+    margin-right: 16px;
+  }
+}
+
+.main-content {
+  overflow: auto;
+  height: calc(100vh - 64px); /* Subtract toolbar height */
+}

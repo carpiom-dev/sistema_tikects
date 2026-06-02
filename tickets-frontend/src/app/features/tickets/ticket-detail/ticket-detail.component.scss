@@ -1,0 +1,147 @@
+.page-container {
+  padding: 24px;
+  background-color: #fafafa;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 24px;
+
+  .back-btn {
+    margin-right: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+    color: #333;
+  }
+}
+
+.loading-container, .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #666;
+
+  mat-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    margin-bottom: 16px;
+    color: #bdbdbd;
+  }
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ticket-detail-card {
+  padding: 16px;
+
+  .detail-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .detail-content {
+    margin-top: 24px;
+  }
+
+  .meta-data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    background-color: #f0f2f5;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .meta-label {
+        font-size: 12px;
+        color: #777;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .description-section {
+    h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #444;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    .description-text {
+      line-height: 1.6;
+      color: #333;
+      white-space: pre-wrap;
+    }
+  }
+}
+
+.actions-panel {
+  padding: 16px;
+  background-color: #fffde7; /* Yellowish tint to separate from main info */
+  
+  .panel-title {
+    font-size: 18px;
+    color: #f57f17;
+  }
+
+  .support-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+
+    .action-btn {
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .status-open {
+    background-color: #2196F3 !important;
+    color: white !important;
+  }
+  .status-in-progress {
+    background-color: #FFC107 !important;
+    color: #333 !important;
+  }
+  .status-resolved {
+    background-color: #4CAF50 !important;
+    color: white !important;
+  }
+  .status-rejected {
+    background-color: #F44336 !important;
+    color: white !important;
+  }
+}

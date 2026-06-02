@@ -1,0 +1,92 @@
+<div class="page-container">
+  <div class="header-section">
+    <button mat-icon-button routerLink="/tickets" aria-label="Volver" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Detalle del Ticket</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Cargando detalle...</p>
+  </div>
+
+  <div *ngIf="!isLoading && !ticket" class="empty-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Ticket no encontrado.</p>
+  </div>
+
+  <div *ngIf="!isLoading && ticket" class="content-wrapper">
+    <mat-card class="ticket-detail-card">
+      <mat-card-header>
+        <mat-card-title class="detail-title">{{ ticket.title }}</mat-card-title>
+        <mat-card-subtitle>ID: {{ ticket.id }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="detail-content">
+        <div class="meta-data">
+          <div class="meta-item">
+            <span class="meta-label">Estado:</span>
+            <mat-chip-set>
+              <mat-chip [ngClass]="getStatusClass(ticket.status)">
+                {{ getStatusLabel(ticket.status) }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Prioridad:</span>
+            <strong>{{ ticket.priority }}</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Creado:</span>
+            <span>{{ ticket.createdAt | date:'medium' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Actualizado:</span>
+            <span>{{ ticket.updatedAt | date:'medium' }}</span>
+          </div>
+          <div class="meta-item" *ngIf="ticket.assignedTo">
+            <span class="meta-label">Asignado a:</span>
+            <span>{{ ticket.assignedTo }}</span>
+          </div>
+        </div>
+
+        <div class="description-section">
+          <h3>Descripción</h3>
+          <p class="description-text">{{ ticket.description }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Panel de acciones exclusivo de SOPORTE -->
+    <mat-card *ngIf="isSoporte" class="actions-panel">
+      <mat-card-header>
+        <mat-card-title class="panel-title">Acciones de Soporte</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="support-actions">
+          <button mat-flat-button color="accent" class="action-btn"
+                  [disabled]="ticket.status === TicketStatus.IN_PROGRESS || isUpdating"
+                  (click)="updateStatus(TicketStatus.IN_PROGRESS)">
+            <mat-icon>engineering</mat-icon>
+            Atendiendo
+          </button>
+          
+          <button mat-flat-button color="warn" class="action-btn"
+                  [disabled]="ticket.status === TicketStatus.REJECTED || isUpdating"
+                  (click)="updateStatus(TicketStatus.REJECTED)">
+            <mat-icon>block</mat-icon>
+            Rechazar
+          </button>
+
+          <button mat-flat-button color="primary" class="action-btn"
+                  [disabled]="ticket.status === TicketStatus.RESOLVED || isUpdating"
+                  (click)="updateStatus(TicketStatus.RESOLVED)">
+            <mat-icon>check_circle</mat-icon>
+            Resolver
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

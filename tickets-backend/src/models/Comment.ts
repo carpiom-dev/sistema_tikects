@@ -1,0 +1,36 @@
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from "typeorm";
+import { User } from "./User";
+import { Ticket } from "./Ticket";
+
+@Entity("comments")
+export class Comment {
+  @PrimaryGeneratedColumn("uuid")
+  id!: string;
+
+  @Column({ type: "text" })
+  content!: string;
+
+  @CreateDateColumn({ name: "created_at" })
+  createdAt!: Date;
+
+  @ManyToOne(() => User, (user) => user.comments)
+  @JoinColumn({ name: "user_id" })
+  user!: User;
+
+  @Column({ name: "user_id" })
+  userId!: string;
+
+  @ManyToOne(() => Ticket, (ticket) => ticket.comments)
+  @JoinColumn({ name: "ticket_id" })
+  ticket!: Ticket;
+
+  @Column({ name: "ticket_id" })
+  ticketId!: string;
+}
