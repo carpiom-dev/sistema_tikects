@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { TicketMockService } from '../../../core/services/ticket-mock.service';
+import { TicketService } from '../../../core/services/ticket.service';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -35,7 +35,7 @@ export class TicketCreateComponent {
   priorities = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 
   private fb = inject(FormBuilder);
-  private ticketService = inject(TicketMockService);
+  private ticketService = inject(TicketService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 

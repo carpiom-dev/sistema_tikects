@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { TicketListComponent } from './ticket-list.component';
-import { TicketMockService } from '../../../core/services/ticket-mock.service';
+import { TicketService } from '../../../core/services/ticket.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { of, throwError } from 'rxjs';
 import { TicketStatus } from '../../../core/models';
@@ -11,7 +11,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 describe('TicketListComponent', () => {
   let component: TicketListComponent;
   let fixture: ComponentFixture<TicketListComponent>;
-  let mockTicketService: jasmine.SpyObj<TicketMockService>;
+  let mockTicketService: jasmine.SpyObj<TicketService>;
   let mockSnackBar: jasmine.SpyObj<MatSnackBar>;
 
   const mockTickets = [
@@ -26,7 +26,7 @@ describe('TicketListComponent', () => {
   ];
 
   beforeEach(async () => {
-    mockTicketService = jasmine.createSpyObj('TicketMockService', ['getTickets']);
+    mockTicketService = jasmine.createSpyObj('TicketService', ['getTickets']);
     mockSnackBar = jasmine.createSpyObj('MatSnackBar', ['open']);
 
     // Comportamiento por defecto del mock
@@ -35,7 +35,7 @@ describe('TicketListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TicketListComponent, BrowserAnimationsModule],
       providers: [
-        { provide: TicketMockService, useValue: mockTicketService },
+        { provide: TicketService, useValue: mockTicketService },
         { provide: MatSnackBar, useValue: mockSnackBar },
         provideRouter([]) // Necesario porque el componente usa routerLink
       ]

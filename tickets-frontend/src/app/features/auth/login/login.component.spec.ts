@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { LoginComponent } from './login.component';
-import { AuthMockService } from '../../../core/services/auth-mock.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -9,10 +9,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
-  let mockAuthService: jasmine.SpyObj<AuthMockService>;
+  let mockAuthService: jasmine.SpyObj<AuthService>;
 
   beforeEach(async () => {
-    mockAuthService = jasmine.createSpyObj('AuthMockService', ['login']);
+    mockAuthService = jasmine.createSpyObj('AuthService', ['login']);
     
     // Comportamiento por defecto
     mockAuthService.login.and.returnValue(of({
@@ -23,7 +23,7 @@ describe('LoginComponent', () => {
     await TestBed.configureTestingModule({
       imports: [LoginComponent, ReactiveFormsModule, BrowserAnimationsModule],
       providers: [
-        { provide: AuthMockService, useValue: mockAuthService },
+        { provide: AuthService, useValue: mockAuthService },
         provideRouter([]) // Requerido por routerLink en el HTML
       ]
     }).compileComponents();

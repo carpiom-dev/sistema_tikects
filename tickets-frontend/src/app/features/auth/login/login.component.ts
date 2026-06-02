@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { AuthMockService } from '../../../core/services/auth-mock.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { CommonModule } from '@angular/common';
 
 import { MatCardModule } from '@angular/material/card';
@@ -30,7 +30,7 @@ export class LoginComponent {
   isLoading = false;
 
   private fb = inject(FormBuilder);
-  private authService = inject(AuthMockService);
+  private authService = inject(AuthService);
   private router = inject(Router);
 
   constructor() {

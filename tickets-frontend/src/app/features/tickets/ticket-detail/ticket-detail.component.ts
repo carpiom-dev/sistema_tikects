@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { TicketMockService } from '../../../core/services/ticket-mock.service';
+import { TicketService } from '../../../core/services/ticket.service';
 import { Ticket, TicketStatus } from '../../../core/models';
 
 import { MatCardModule } from '@angular/material/card';
@@ -37,7 +37,7 @@ export class TicketDetailComponent implements OnInit {
   readonly TicketStatus = TicketStatus;
 
   private route = inject(ActivatedRoute);
-  private ticketService = inject(TicketMockService);
+  private ticketService = inject(TicketService);
   private snackBar = inject(MatSnackBar);
 
   ngOnInit(): void {
